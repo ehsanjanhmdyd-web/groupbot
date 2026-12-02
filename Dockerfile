@@ -15,4 +15,7 @@ COPY . /app
 
 RUN cd /grammers && git apply /app/patches/grammers.patch
 
-RUN cargo build --release 
+RUN cargo build --release
+
+# ---- اضافه شده: دستور اجرای ربات ----
+CMD ["./target/release/groupbot"]
