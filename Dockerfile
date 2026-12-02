@@ -3,6 +3,7 @@ FROM rust:latest AS builder
 RUN apt-get update && apt-get install -y \
     pkg-config libssl-dev build-essential git \
     clang libclang-dev \
+    python3 python3-pip python3-venv ffmpeg \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
@@ -17,5 +18,8 @@ RUN cd /grammers && git apply /app/patches/grammers.patch
 
 RUN cargo build --release
 
-# ---- اضافه شده: دستور اجرای ربات ----
-CMD ["./target/release/groupbot"]
+# نصب پیش‌نیازهای پایتون برای سیستم ویس
+RUN pip3 install --break-system-packages -r /app/requirements-voice.txt
+
+# دستور اجرای ربات
+CMD ["./target/release/groupbot"]/
